@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIMA — Ingeniería Empresarial con IA</title>
+  <meta name="description" content="AIMA: agencia de ingeniería empresarial e inteligencia artificial. Implementamos sistemas autónomos agentic que generan resultados financieros medibles.">
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIMA — La empresa del futuro, funcionando hoy">
+  <meta property="og:description" content="Sistemas autónomos de IA con 90-95% de autonomía. Ahorro de tiempo y generación de dinero para medianas y grandes empresas.">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a1a'/><circle cx='16' cy='16' r='6' fill='%237c3aed'/><circle cx='24' cy='8' r='3' fill='%2306d6a0'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AIMA",
+    "description": "Agencia de ingeniería empresarial e inteligencia artificial. Implementamos agentes de IA autónomos y estrategia de marketing digital.",
+    "slogan": "La empresa del futuro, funcionando hoy.",
+    "knowsAbout": ["Agentes de IA", "Meta Ads", "Sistemas RAG", "Automatización de procesos", "Growth Funnels"],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agente Contable" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agente Community Manager" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agente de Ventas" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Publicidad en Meta" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ======================= SVG Sprite ======================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15c-1.5-2-1.5-4 0-6m3-1.5C17 5 19 3.5 21 3c-.5 2-2 4-4.5 6M5.5 18.5c-1.5 1-2.5 1-4 2 .5-1.5.5-2.5 1-3.5m6-2.5-1.5 1.5m7-10C12.5 7.9 10.7 9.8 9 11.8M5.5 9.5c1 0 2-.5 2.7-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-telescope" viewBox="0 0 24 24"><path d="M10 20v-3m0-5c0 1.7-1.3 3-3 3s-3 1.3-3 3l2 4m4-7c0-1.7 1.3-3 3-3m0 0c0-1.7 1.3-3 3-3s3-1.3 3-3l1 4c0 1.7-1.3 3-3 3s-3 1.3-3 3m-1-4h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M8 7h8m-8 4h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 10h16M8 3v4m8-4v4M9 15l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-8.5 8 8.8 8.8 0 0 1-3.6-.8L3 20l1.3-5.9a8 8 0 0 1-.3-2.6 8 8 0 0 1 8-8A8 8 0 0 1 21 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="13" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="17" y="13" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M20 19v1a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m20 20-3.5-3.5M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m8 12 2.5 2.5L16 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 2.9c.4-.5 1-.8 1.7-.8.7 0 1.3.3 1.7.8l1.4 2.4c.4.6.4 1.4-.1 2l-1.3 1.6a12 12 0 0 0 4.7 4.7l1.6-1.3c.6-.5 1.4-.5 2-.1l2.4 1.4c.5.4.8 1 .8 1.7 0 .7-.3 1.3-.8 1.7l-1.7 1.4C15.4 20.6 9 18.3 5.4 14.6 1.7 11 0 5 1.1 2.7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.3.9-4.5 4.4 1 6.1-5.5-2.9-5.5 2.9 1-6.1L3 9.5l6.3-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9 2v3m3 0V2m3 0v3M9 19v3m3 0v-3m3 0v3M2 9h3m0 3H2m3-6H2m20 0h-3m0 3h3m0 6h-3M5 15H2m17 6h-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.2 2.2m9.8 9.8 2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  </svg>
+
+  <!-- ======================= Preloader ======================= -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__logo">
+      <span class="preloader__letters">AIMA</span><span class="preloader__dot"></span>
+    </div>
+  </div>
+
+  <!-- ======================= Custom Cursor ======================= -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ======================= Navbar ======================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo" aria-label="AIMA — inicio">
+        AIMA<span class="logo__dot"></span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Navegación principal">
+        <a href="#nosotros" class="nav-link" data-section="nosotros">Nosotros</a>
+        <a href="#servicios" class="nav-link" data-section="servicios">Servicios</a>
+        <a href="#chat" class="nav-link" data-section="chat">Demo IA</a>
+        <a href="#proceso" class="nav-link" data-section="proceso">Proceso</a>
+        <a href="#precios" class="nav-link" data-section="precios">Inversión</a>
+        <a href="#contacto" class="btn btn--primary btn--sm">Agendar diagnóstico</a>
+      </nav>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav__overlay" id="nav-overlay" hidden></div>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <span class="hero__badge"><span class="hero__badge-glow"></span>INTELIGENCIA ARTIFICIAL + INGENIERÍA EMPRESARIAL</span>
+        <h1 class="hero__title">
+          <span id="typewriter"></span><span class="cursor-blink" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero__subtitle">
+          Transformamos la experimentación tecnológica en
+          <span class="rotating" id="rotating" aria-hidden="true">
+            <span class="rotating__word">resultados financieros medibles</span>
+            <span class="rotating__word">sistemas autónomos que trabajan por ti</span>
+            <span class="rotating__word">tiempo recuperado para tu negocio</span>
+          </span>
+        </p>
+        <div class="hero__actions">
+          <a href="#contacto" class="btn btn--primary btn--glow">Agendar diagnóstico</a>
+          <a href="#chat" class="btn btn--ghost">Probar un agente de IA</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <strong data-count data-min="90" data-target="95" data-suffix="%">90-95%</strong>
+            <span>de autonomía en agentes</span>
+          </div>
+          <div class="hero__stat">
+            <strong data-count data-target="3" data-suffix="x">3x</strong>
+            <span>retorno medible en campañas</span>
+          </div>
+          <div class="hero__stat">
+            <strong data-count data-target="5" data-suffix="+">5+</strong>
+            <span>agentes autónomos disponibles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= NOSOTROS ======================= -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Quiénes Somos</p>
+          <h2 class="section__title">Socios estratégicos, <span class="grad-text">no proveedores</span> de herramientas</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="glass-card reveal" data-anim="fade-in-left">
+            <div class="glass-card__icon"><svg class="icon"><use href="#i-rocket"/></svg></div>
+            <h3 class="glass-card__title">Misión</h3>
+            <p>
+              Transformar la operatividad de las empresas atacando sus dos mayores dolores:
+              <strong>la falta de tiempo</strong> y <strong>la necesidad de mayores ingresos</strong>.
+              Tecnología que trabaja para el ser humano.
+            </p>
+          </article>
+          <article class="glass-card reveal" data-anim="fade-in-right">
+            <div class="glass-card__icon"><svg class="icon"><use href="#i-telescope"/></svg></div>
+            <h3 class="glass-card__title">Visión</h3>
+            <p>
+              Liderar la revolución de la IA como <em>early adopters</em> globales, estableciendo el
+              estándar de la <strong>empresa del futuro</strong> donde los sistemas agentic gestionan
+              la carga administrativa.
+            </p>
+          </article>
+        </div>
+
+        <ul class="values">
+          <li class="value-chip reveal" data-anim="scale-in">Transparencia</li>
+          <li class="value-chip reveal" data-anim="scale-in" style="--delay:.08s">Simplicidad</li>
+          <li class="value-chip reveal" data-anim="scale-in" style="--delay:.16s">Resultado medible</li>
+          <li class="value-chip reveal" data-anim="scale-in" style="--delay:.24s">Ética en los datos</li>
+          <li class="value-chip reveal" data-anim="scale-in" style="--delay:.32s">ROI real</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= SERVICIOS ======================= -->
+    <section class="section section--services" id="servicios">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Cartera de Servicios</p>
+          <h2 class="section__title">Dos verticales en <span class="grad-text">sinergia</span>: tiempo y dinero</h2>
+        </div>
+
+        <div class="tabs reveal" data-anim="fade-in-up" role="tablist" aria-label="Verticales de servicios">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="a">Agentes de IA</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="b">Marketing Digital</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="c">Consultoría</button>
+        </div>
+
+        <!-- Vertical A -->
+        <div class="tab-panel is-active" id="panel-a" data-panel="a" role="tabpanel">
+          <div class="grid grid--3">
+            <article class="service-card reveal" data-anim="fade-in-up" data-modal="contable" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-calculator"/></svg></div>
+              <h4>Agente Contable</h4>
+              <p>Contabilidad total conectada a sistemas gubernamentales: declaraciones y balances automáticos.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.07s" data-modal="cm" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-video"/></svg></div>
+              <h4>Agente Community Manager</h4>
+              <p>Crea, edita (avatares y subtítulos) y publica contenido automáticamente desde tendencias.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.14s" data-modal="recepcion" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-calendar"/></svg></div>
+              <h4>Agente Recepcionista</h4>
+              <p>Gestiona calendarios, agenda citas en tiempo real y resume tus comunicaciones a diario.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" data-modal="ventas" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-chat"/></svg></div>
+              <h4>Agente de Ventas</h4>
+              <p>Nutre prospectos en WhatsApp e Instagram y cierra citas de venta sin intervención humana.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.07s" data-modal="atencion" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-headset"/></svg></div>
+              <h4>Agente de Atención</h4>
+              <p>Resuelve dudas de pedidos, tallas y logística en e-commerce, integrado con inventarios.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Vertical B -->
+        <div class="tab-panel" id="panel-b" data-panel="b" role="tabpanel" hidden>
+          <div class="grid grid--3">
+            <article class="service-card reveal" data-anim="fade-in-up" data-modal="meta" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-target"/></svg></div>
+              <h4>Meta Ads 3 Fases</h4>
+              <p>Presentación (frío), evaluación (templado) y conversión (caliente) para leads de alta calidad.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.07s" data-modal="rag" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-database"/></svg></div>
+              <h4>Sistemas RAG</h4>
+              <p>Bases vectoriales privadas: la IA responde con datos exactos de tu empresa, sin alucinaciones.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.14s" data-modal="funnel" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-funnel"/></svg></div>
+              <h4>Growth Funnels</h4>
+              <p>Embudos que integran tráfico pagado con nutrición automatizada vía Email y WhatsApp.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Vertical C -->
+        <div class="tab-panel" id="panel-c" data-panel="c" role="tabpanel" hidden>
+          <div class="grid grid--2">
+            <article class="service-card reveal" data-anim="fade-in-up" data-modal="auditoria" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-search"/></svg></div>
+              <h4>Auditoría de Procesos</h4>
+              <p>Identificamos tareas repetitivas y costosas listas para automatizar en las próximas semanas.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+            <article class="service-card reveal" data-anim="fade-in-up" style="--delay:.07s" data-modal="etica" tabindex="0">
+              <div class="service-card__icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+              <h4>Riesgos y Ética</h4>
+              <p>Cumplimiento de privacidad y transparencia, alineado al Reglamento de IA de la UE.</p>
+              <span class="service-card__more">Ver detalle <svg class="icon icon--xs"><use href="#i-arrow"/></svg></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CHAT DEMO ======================= -->
+    <section class="section" id="chat">
+      <div class="container container--narrow">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Demo Interactiva</p>
+          <h2 class="section__title">Habla con un <span class="grad-text">agente AIMA</span> ahora mismo</h2>
+          <p class="section__lead">Elige un agente y prueba cómo responde. Así trabajan nuestros sistemas en tu empresa.</p>
+        </div>
+
+        <div class="chat reveal" data-anim="fade-in-up">
+          <div class="chat__agent-select" role="radiogroup" aria-label="Selecciona un agente">
+            <button class="agent-chip is-active" data-agent="ventas">Ventas</button>
+            <button class="agent-chip" data-agent="atencion">Atención</button>
+            <button class="agent-chip" data-agent="recepcion">Recepcionista</button>
+          </div>
+          <div class="chat__window" id="chat-window" aria-live="polite">
+            <div class="chat__msg bot">
+              <div class="chat__avatar" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-cpu"/></svg></div>
+              <p>Hola 👋 Soy <strong id="chat-agent-name">Agente de Ventas</strong>. Puedo responderte sobre citas, precios y agendar una demo.</p>
+            </div>
+            <div class="chat__msg typing-msg" hidden>
+              <div class="chat__avatar" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-cpu"/></svg></div>
+              <p class="typing"><span></span><span></span><span></span></p>
+            </div>
+          </div>
+          <div class="chat__quick" id="chat-quick" aria-label="Respuestas rápidas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PROCESO ======================= -->
+    <section class="section section--services" id="proceso">
+      <div class="container container--narrow">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Cómo Trabajamos</p>
+          <h2 class="section__title">De la auditoría al <span class="grad-text">resultado</span> en 4 pasos</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__line" aria-hidden="true"></div>
+
+          <article class="timeline__step reveal" data-anim="fade-in-left">
+            <div class="timeline__node"><svg class="icon"><use href="#i-search"/></svg></div>
+            <div class="glass-card timeline__card">
+              <span class="timeline__num">01</span>
+              <h3>Diagnóstico</h3>
+              <p>Auditoría profunda de tus procesos para mapear qué automatizar primero.</p>
+            </div>
+          </article>
+
+          <article class="timeline__step timeline__step--right reveal" data-anim="fade-in-right">
+            <div class="timeline__node"><svg class="icon"><use href="#i-settings"/></svg></div>
+            <div class="glass-card timeline__card">
+              <span class="timeline__num">02</span>
+              <h3>Configuración</h3>
+              <p>Setup de agentes, integraciones, píxeles y base de conocimiento RAG.</p>
+            </div>
+          </article>
+
+          <article class="timeline__step reveal" data-anim="fade-in-left">
+            <div class="timeline__node"><svg class="icon"><use href="#i-rocket"/></svg></div>
+            <div class="glass-card timeline__card">
+              <span class="timeline__num">03</span>
+              <h3>Lanzamiento</h3>
+              <p>Activación del sistema autónomo con 90-95% de operación automática.</p>
+            </div>
+          </article>
+
+          <article class="timeline__step timeline__step--right reveal" data-anim="fade-in-right">
+            <div class="timeline__node"><svg class="icon"><use href="#i-chart"/></svg></div>
+            <div class="glass-card timeline__card">
+              <span class="timeline__num">04</span>
+              <h3>Optimización</h3>
+              <p>Mejora continua con datos reales. Reuniones mensuales de resultados.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= METRICAS ======================= -->
+    <section class="section section--metrics" id="metricas">
+      <div class="container">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Impacto Medible</p>
+          <h2 class="section__title">Números que <span class="grad-text">hablan</span></h2>
+        </div>
+        <div class="metrics">
+          <div class="metric reveal" data-anim="scale-in">
+            <strong data-count data-target="500" data-prefix="+" data-suffix="+">0</strong>
+            <span>horas ahorradas / mes por cliente</span>
+          </div>
+          <div class="metric reveal" data-anim="scale-in" style="--delay:.1s">
+            <strong data-count data-target="40" data-prefix="+" data-suffix="%">0</strong>
+            <span>incremento en conversiones</span>
+          </div>
+          <div class="metric reveal" data-anim="scale-in" style="--delay:.2s">
+            <strong data-count data-target="95" data-suffix="%">0</strong>
+            <span>autonomía alcanzada en agentes</span>
+          </div>
+          <div class="metric reveal" data-anim="scale-in" style="--delay:.3s">
+            <strong data-count data-target="50" data-prefix="+" data-suffix="+">0</strong>
+            <span>empresas transformadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TESTIMONIOS ======================= -->
+    <section class="section" id="testimonios">
+      <div class="container container--narrow">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Casos de Éxito</p>
+          <h2 class="section__title">Lo que dicen los <span class="grad-text">empresarios</span></h2>
+        </div>
+
+        <div class="carousel reveal" data-anim="fade-in-up" id="carousel">
+          <div class="carousel__track" id="carousel-track">
+            <article class="glass-card testimonial">
+              <div class="testimonial__stars"><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg></div>
+              <blockquote>"El agente de ventas agenda citas mientras yo duermo. Pasamos de 8 a 25 citas semanales sin contratar a nadie."</blockquote>
+              <div class="testimonial__author">
+                <div class="testimonial__avatar" aria-hidden="true">MR</div>
+                <div><strong>María Rodríguez</strong><span>CEO · Grupo Dental Plus</span></div>
+              </div>
+            </article>
+            <article class="glass-card testimonial">
+              <div class="testimonial__stars"><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg></div>
+              <blockquote>"Recuperé 15 horas a la semana. El agente contable cierra el mes y el community manager publica todo el contenido por mí."</blockquote>
+              <div class="testimonial__author">
+                <div class="testimonial__avatar" aria-hidden="true">JP</div>
+                <div><strong>Javier Pérez</strong><span>Fundador · LogiTrade E-commerce</span></div>
+              </div>
+            </article>
+            <article class="glass-card testimonial">
+              <div class="testimonial__stars"><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg><svg class="icon icon--sm"><use href="#i-star"/></svg></div>
+              <blockquote>"Meta Ads en 3 fases triplicó el retorno. Por fin una agencia que habla de números y no de likes."</blockquote>
+              <div class="testimonial__author">
+                <div class="testimonial__avatar" aria-hidden="true">AG</div>
+                <div><strong>Ana Gómez</strong><span>Directora · Clínica Estética Nova</span></div>
+              </div>
+            </article>
+          </div>
+          <button class="carousel__arrow carousel__arrow--prev" id="carousel-prev" aria-label="Anterior"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="carousel__arrow carousel__arrow--next" id="carousel-next" aria-label="Siguiente"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Navegación de testimonios"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PRICING ======================= -->
+    <section class="section section--services" id="precios">
+      <div class="container">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Propuesta de Valor</p>
+          <h2 class="section__title">Modelo gancho: <span class="grad-text">entrada simple</span>, valor continuo</h2>
+        </div>
+
+        <div class="grid grid--2 pricing">
+          <article class="pricing-card reveal" data-anim="fade-in-left">
+            <h3>Setup Inicial</h3>
+            <p class="pricing-card__meta">Pago único · 4-6 semanas</p>
+            <ul class="pricing-card__list">
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Auditoría completa de procesos</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Configuración de agentes básicos</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Instalación de píxeles y tracking</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Base RAG con tus datos</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Entrenamiento del equipo</li>
+            </ul>
+            <a href="#contacto" class="btn btn--ghost btn--block">Quiero el setup</a>
+          </article>
+
+          <article class="pricing-card pricing-card--featured reveal" data-anim="fade-in-right">
+            <span class="pricing-card__badge">Más Popular</span>
+            <h3>Gestión Mensual</h3>
+            <p class="pricing-card__meta">Suscripción recurrente</p>
+            <ul class="pricing-card__list">
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Optimización continua de campañas</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Mantenimiento del cerebro de agentes</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Reportes de ROI mensuales</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Nuevos agentes por expansión</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg> Soporte prioritario 24/7</li>
+            </ul>
+            <a href="#contacto" class="btn btn--primary btn--glow btn--block">Empezar ahora</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONTACTO ======================= -->
+    <section class="section" id="contacto">
+      <div class="container container--narrow">
+        <div class="section__head text-center reveal" data-anim="fade-in-up">
+          <p class="section__eyebrow">Contacto</p>
+          <h2 class="section__title">¿Listo para dejar de ser <span class="grad-text">esclavo operativo</span>?</h2>
+          <p class="section__lead">Agenda tu diagnóstico gratuito. Te contactamos en menos de 24 horas.</p>
+        </div>
+
+        <form class="glass-card form reveal" data-anim="fade-in-up" id="contact-form" data-endpoint="https://formsubmit.co/ajax/davi.gr7@gmail.com" novalidate>
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde la web AIMA">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="form__field">
+            <input type="text" id="f-nombre" name="nombre" placeholder=" " required>
+            <label for="f-nombre">Tu nombre</label>
+            <p class="form__error" data-error="nombre" hidden>Ingresa tu nombre.</p>
+          </div>
+          <div class="form__field">
+            <input type="email" id="f-email" name="email" placeholder=" " required>
+            <label for="f-email">Tu email</label>
+            <p class="form__error" data-error="email" hidden>Ingresa un email válido.</p>
+          </div>
+          <div class="form__field">
+            <textarea id="f-mensaje" name="mensaje" placeholder=" " rows="4" required></textarea>
+            <label for="f-mensaje">¿Qué proceso te gustaría automatizar?</label>
+            <p class="form__error" data-error="mensaje" hidden>Cuéntanos brevemente.</p>
+          </div>
+          <button type="submit" class="btn btn--primary btn--glow btn--block" id="form-submit">Solicitar diagnóstico</button>
+
+          <div class="form__success" id="form-success" aria-hidden="true">
+            <svg class="form__success-icon"><use href="#i-check"/></svg>
+            <p><strong>¡Correo enviado correctamente!</strong> Te contactaremos en menos de 24 horas.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="logo" aria-label="AIMA — inicio">AIMA<span class="logo__dot"></span></a>
+      <p class="footer__tagline">Transparencia, simplicidad, resultado medible.</p>
+      <a class="footer__email" href="mailto:davi.gr7@gmail.com">davi.gr7@gmail.com</a>
+      <p class="footer__copy">© 2026 AIMA — Artificial Intelligence Marketing Agency</p>
+    </div>
+  </footer>
+
+  <!-- ======================= MODAL ======================= -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__card glass-card">
+      <button class="modal__close" id="modal-close" aria-label="Cerrar">×</button>
+      <div class="modal__icon"><svg class="icon"><use href="" id="modal-icon-use"/></svg></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-body"></p>
+      <ul id="modal-list" class="modal__list"></ul>
+      <a href="#contacto" class="btn btn--primary btn--glow" id="modal-cta">Agendar diagnóstico</a>
+    </div>
+  </div>
+
+  <!-- ======================= WHATSAPP ======================= -->
+  <a class="whatsapp" href="https://wa.me/573150453133?text=Hola%20AIMA%2C%20quiero%20un%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg class="icon"><use href="#i-phone"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
