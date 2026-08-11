@@ -364,6 +364,7 @@
     },
   };
 
+  const modalCta = document.getElementById("modal-cta");
   const openModal = (key) => {
     const data = serviceDetails[key];
     if (!data || !modal) return;
@@ -371,6 +372,8 @@
     modalTitle.textContent = data.title;
     modalBody.textContent = data.body;
     modalList.innerHTML = data.points.map((p) => `<li><svg class="icon icon--sm"><use href="#i-check"/></svg>${p}</li>`).join("");
+    const waText = encodeURIComponent(`Hola AIMA, me interesa el servicio "${data.title}". Quiero agendar un diagnóstico gratuito.`);
+    modalCta.setAttribute("href", `https://wa.me/573150453133?text=${waText}`);
     modal.hidden = false;
     document.body.classList.add("lock-scroll");
   };
